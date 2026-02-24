@@ -1,0 +1,12 @@
+.venv
+venv
+__pycache__
+.pytest_cache
+.coverage
+htmlcov
+logs
+.git
+.github
+*.pyc
+*.egg-info
+node_modules

@@ -1,0 +1,11 @@
+-r requirements.txt
+
+# Testing
+pytest>=7.4,<9
+pytest-cov>=4.1,<6
+pytest-mock>=3.11,<4
+coverage>=7.2,<8
+
+# Visualization (for analysis notebooks)
+matplotlib>=3.7,<4
+seaborn>=0.12,<1

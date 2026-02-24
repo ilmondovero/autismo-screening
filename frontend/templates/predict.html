@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+
+{% block title %}Screening ASD - Autismo Screening Tool{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <!-- Header compatto -->
+        <div class="text-center mb-4">
+            <h2 class="mb-2">
+                <i class="fas fa-stethoscope text-primary"></i> Screening Q-Chat-10
+            </h2>
+            <p class="text-muted">Valutazione rapida per il Disturbo dello Spettro Autistico</p>
+        </div>
+        
+        <!-- Progress indicator -->
+        <div class="mb-4">
+            <div class="progress" style="height: 6px;">
+                <div class="progress-bar bg-primary" id="progressBar" style="width: 10%"></div>
+            </div>
+            <div class="d-flex justify-content-between mt-2">
+                <small class="text-muted">Passo <span id="currentStep">1</span> di 3</small>
+                <small class="text-muted">Completamento: <span id="progressPercent">10%</span></small>
+            </div>
+        </div>
+
+        <!-- Form multi-step compatto -->
+        <div class="card">
+            <div class="card-body p-4">
+                <form id="screeningForm">
+                    <!-- Step 1: Informazioni Basilari -->
+                    <div class="step-content" id="step1">
+                        <h5 class="mb-3 text-primary">
+                            <i class="fas fa-user-circle"></i> Informazioni Bambino
+                        </h5>
+                        
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label for="Age_Mons" class="form-label">Età (mesi)</label>
+                                <input type="number" class="form-control" id="Age_Mons" name="Age_Mons" 
+                                       min="12" max="48" required placeholder="es. 24">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="Sex" class="form-label">Sesso</label>
+                                <select class="form-select" id="Sex" name="Sex" required>
+                                    <option value="">Seleziona</option>
+                                    <option value="M">Maschio</option>
+                                    <option value="F">Femmina</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="Who_completed_the_test" class="form-label">Chi compila</label>
+                                <select class="form-select" id="Who_completed_the_test" name="Who_completed_the_test" required>
+                                    <option value="">Seleziona</option>
+                                    <option value="Family Member">Genitore/Familiare</option>
+                                    <option value="Health Care Professional">Medico</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Storia Clinica -->
+                    <div class="step-content d-none" id="step2">
+                        <h5 class="mb-3 text-primary">
+                            <i class="fas fa-notes-medical"></i> Storia Clinica
+                        </h5>
+                        
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <label class="form-label">Ittero alla nascita?</label>
+                                <div class="btn-group w-100" role="group">
+                                    <input type="radio" class="btn-check" id="jaundice_yes" name="Jaundice" value="Yes">
+                                    <label class="btn btn-outline-primary" for="jaundice_yes">Sì</label>
+                                    <input type="radio" class="btn-check" id="jaundice_no" name="Jaundice" value="No">
+                                    <label class="btn btn-outline-primary" for="jaundice_no">No</label>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Familiari con ASD?</label>
+                                <div class="btn-group w-100" role="group">
+                                    <input type="radio" class="btn-check" id="family_yes" name="Family_mem_with_ASD" value="Yes">
+                                    <label class="btn btn-outline-primary" for="family_yes">Sì</label>
+                                    <input type="radio" class="btn-check" id="family_no" name="Family_mem_with_ASD" value="No">
+                                    <label class="btn btn-outline-primary" for="family_no">No</label>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="Ethnicity" class="form-label">Etnia</label>
+                                <select class="form-select" id="Ethnicity" name="Ethnicity" required>
+                                    <option value="">Seleziona</option>
+                                    <option value="White European">Europea</option>
+                                    <option value="Asian">Asiatica</option>
+                                    <option value="Black">Africana</option>
+                                    <option value="Hispanic">Ispanica</option>
+                                    <option value="Middle Eastern">Medio Orientale</option>
+                                    <option value="Mixed">Mista</option>
+                                    <option value="Others">Altra</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Domande Q-Chat-10 -->
+                    <div class="step-content d-none" id="step3">
+                        <h5 class="mb-3 text-primary">
+                            <i class="fas fa-clipboard-check"></i> Valutazione Comportamentale
+                        </h5>
+                        <p class="text-muted mb-4">
+                            Rispondere pensando al comportamento del bambino negli ultimi 6 mesi
+                        </p>
+                        
+                        <div id="questionsContainer" class="questions-grid">
+                            <!-- Le domande verranno caricate qui tramite JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Navigation buttons -->
+                    <div class="d-flex justify-content-between mt-4 pt-3 border-top">
+                        <button type="button" class="btn btn-outline-secondary" id="prevBtn" onclick="changeStep(-1)" disabled>
+                            <i class="fas fa-arrow-left"></i> Indietro
+                        </button>
+                        
+                        <div class="text-center">
+                            <button type="button" class="btn btn-primary px-4" id="nextBtn" onclick="changeStep(1)">
+                                Avanti <i class="fas fa-arrow-right"></i>
+                            </button>
+                            <button type="submit" class="btn btn-success px-4 d-none" id="submitBtn">
+                                <i class="fas fa-check-circle"></i> Calcola Risultato
+                            </button>
+                        </div>
+                        
+                        <div style="width: 100px;"></div> <!-- Spacer for centering -->
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Quick Info -->
+        <div class="mt-4">
+            <div class="alert alert-info">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <strong><i class="fas fa-info-circle"></i> Informazione Importante</strong><br>
+                        <small>Questo screening non sostituisce una valutazione clinica professionale. Tempo stimato: 3-5 minuti.</small>
+                    </div>
+                    <div class="col-md-4 text-md-end">
+                        <span class="badge bg-primary fs-6">Q-Chat-10 Validato</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Result Modal - più compatto -->
+<div class="modal fade" id="resultModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title">Risultato Screening</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body pt-2" id="resultContent">
+                <!-- Results will be inserted here -->
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Chiudi</button>
+                <button type="button" class="btn btn-primary" onclick="resetForm()">Nuovo Screening</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/predict_compact.js') }}"></script>
+{% endblock %}

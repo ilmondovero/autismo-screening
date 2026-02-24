@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Autismo Screening Tool{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">
+            <i class="fas fa-chart-line"></i> Dashboard Analitica
+        </h1>
+    </div>
+</div>
+
+<!-- Loading Spinner -->
+<div id="loadingSpinner" class="text-center my-5">
+    <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Caricamento...</span>
+    </div>
+    <p class="mt-2">Caricamento dati in corso...</p>
+</div>
+
+<!-- Dashboard Content (initially hidden) -->
+<div id="dashboardContent" style="display: none;">
+    <!-- Summary Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body summary-card">
+                    <i class="fas fa-users fa-2x mb-3 text-primary"></i>
+                    <h3 id="totalCases">-</h3>
+                    <p>Casi Totali</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body summary-card">
+                    <i class="fas fa-percentage fa-2x mb-3 text-warning"></i>
+                    <h3 id="asdPrevalence">-</h3>
+                    <p>Prevalenza ASD</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body summary-card">
+                    <i class="fas fa-bullseye fa-2x mb-3 text-success"></i>
+                    <h3 id="modelAccuracy">-</h3>
+                    <p>Accuratezza Modello</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body summary-card">
+                    <i class="fas fa-brain fa-2x mb-3 text-info"></i>
+                    <h3 id="bestModel">-</h3>
+                    <p>Modello Migliore</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Row 1 -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-venus-mars"></i> Distribuzione per Genere</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="genderChart"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-globe"></i> Distribuzione per Etnia</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="ethnicityChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Row 2 -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-calendar"></i> Distribuzione per Età</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="ageChart"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-clipboard-list"></i> Punteggi Q-Chat-10</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="qchatChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Correlations -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-procedures"></i> Correlazione Ittero</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="jaundiceChart"></canvas>
+                    <div class="mt-3">
+                        <p class="mb-1">Con ittero: <span id="withJaundice" class="fw-bold">-</span></p>
+                        <p class="mb-0">Senza ittero: <span id="withoutJaundice" class="fw-bold">-</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-users"></i> Storia Familiare</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="familyChart"></canvas>
+                    <div class="mt-3">
+                        <p class="mb-1">Con storia: <span id="withFamily" class="fw-bold">-</span></p>
+                        <p class="mb-0">Senza storia: <span id="withoutFamily" class="fw-bold">-</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-question-circle"></i> Analisi Domande</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="questionsChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Model Comparison -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-robot"></i> Confronto Modelli ML</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="modelsChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Autismo Screening Tool{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-12">
+        <!-- Hero Section -->
+        <div class="jumbotron p-5 rounded-3 mb-4">
+            <h1 class="display-4">
+                <i class="fas fa-brain text-primary"></i> 
+                Autismo Screening Tool
+            </h1>
+            <p class="lead">
+                Strumento professionale basato su Machine Learning per lo screening del 
+                Disturbo dello Spettro Autistico (ASD) nei bambini
+            </p>
+            <hr class="my-4">
+            <p>
+                Utilizza il questionario Q-Chat-10 e algoritmi avanzati per identificare 
+                potenziali tratti ASD con un'accuratezza superiore al 95%
+            </p>
+            <div class="d-flex gap-3">
+                <a class="btn btn-primary btn-lg" href="/predict" role="button">
+                    <i class="fas fa-play"></i> Inizia Screening
+                </a>
+                <a class="btn btn-outline-primary btn-lg" href="/dashboard" role="button">
+                    <i class="fas fa-chart-bar"></i> Visualizza Statistiche
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Features -->
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <i class="fas fa-clipboard-check fa-3x text-primary mb-3"></i>
+                <h5 class="card-title">Q-Chat-10 Validato</h5>
+                <p class="card-text">
+                    Utilizza il questionario Q-Chat-10, scientificamente validato per 
+                    lo screening ASD nei bambini
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <i class="fas fa-robot fa-3x text-primary mb-3"></i>
+                <h5 class="card-title">Machine Learning Avanzato</h5>
+                <p class="card-text">
+                    8 modelli di ML tra cui XGBoost e Neural Networks per 
+                    predizioni accurate e affidabili
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <i class="fas fa-chart-line fa-3x text-primary mb-3"></i>
+                <h5 class="card-title">Analisi Dettagliate</h5>
+                <p class="card-text">
+                    Dashboard interattiva con statistiche dettagliate su etnia, 
+                    genere, età e correlazioni
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-lg-12">
+        <!-- Statistics Overview -->
+        <div class="card shadow-sm">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-info-circle"></i> 
+                    Statistiche del Dataset
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-3">
+                        <h3 class="text-primary">3,000+</h3>
+                        <p class="text-muted">Casi Analizzati</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h3 class="text-primary">95.8%</h3>
+                        <p class="text-muted">Accuratezza</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h3 class="text-primary">69.1%</h3>
+                        <p class="text-muted">Prevalenza ASD</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h3 class="text-primary">18</h3>
+                        <p class="text-muted">Features Analizzate</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-lg-12">
+        <!-- Warning -->
+        <div class="alert alert-warning" role="alert">
+            <h5 class="alert-heading">
+                <i class="fas fa-exclamation-triangle"></i> Importante
+            </h5>
+            <p class="mb-0">
+                Questo strumento è progettato per assistere professionisti sanitari nello 
+                screening preliminare dell'ASD. Non sostituisce una diagnosi clinica 
+                professionale. Si consiglia sempre di consultare uno specialista per una 
+                valutazione completa.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

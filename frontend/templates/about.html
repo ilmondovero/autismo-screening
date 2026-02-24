@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}Info - Autismo Screening Tool{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-10 mx-auto">
+        <h1 class="mb-4">
+            <i class="fas fa-info-circle"></i> Informazioni sul Sistema
+        </h1>
+        
+        <!-- About the Tool -->
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Cos'è l'Autismo Screening Tool?</h5>
+            </div>
+            <div class="card-body">
+                <p>
+                    L'Autismo Screening Tool è un sistema professionale basato su intelligenza 
+                    artificiale progettato per assistere professionisti sanitari e famiglie 
+                    nell'identificazione precoce di potenziali tratti del Disturbo dello 
+                    Spettro Autistico (ASD) nei bambini.
+                </p>
+                <p>
+                    Il sistema utilizza il questionario Q-Chat-10 (Quantitative Checklist for 
+                    Autism in Toddlers), scientificamente validato, combinato con algoritmi 
+                    avanzati di machine learning per fornire valutazioni accurate e tempestive.
+                </p>
+            </div>
+        </div>
+        
+        <!-- Dataset Information -->
+        <div class="card mb-4">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">Dataset e Metodologia</h5>
+            </div>
+            <div class="card-body">
+                <h6>Fonte dei Dati</h6>
+                <p>
+                    Il sistema è stato addestrato su un dataset composto da oltre 3.000 casi 
+                    di screening per l'autismo, raccolti da:
+                </p>
+                <ul>
+                    <li>Toddler Autism Dataset (July 2018) - Dr. Fadi Thabtah</li>
+                    <li>Dataset supplementari di screening validati clinicamente</li>
+                </ul>
+                
+                <h6 class="mt-4">Caratteristiche Analizzate</h6>
+                <ul>
+                    <li>10 domande comportamentali del Q-Chat-10</li>
+                    <li>Età del bambino (12-48 mesi)</li>
+                    <li>Sesso, etnia e background familiare</li>
+                    <li>Storia medica (ittero neonatale)</li>
+                    <li>Presenza di ASD in famiglia</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- ML Models -->
+        <div class="card mb-4">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Modelli di Machine Learning</h5>
+            </div>
+            <div class="card-body">
+                <p>Il sistema utilizza un ensemble di 8 modelli di ML:</p>
+                <div class="row">
+                    <div class="col-md-6">
+                        <ul>
+                            <li>Logistic Regression</li>
+                            <li>Decision Tree</li>
+                            <li>Random Forest</li>
+                            <li>XGBoost (miglior performance)</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul>
+                            <li>Gradient Boosting</li>
+                            <li>AdaBoost</li>
+                            <li>Support Vector Machine</li>
+                            <li>Neural Network</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="mt-3">
+                    <strong>Performance:</strong> Il modello XGBoost ha raggiunto un'accuratezza 
+                    del 95.8% con alta precisione e recall nella identificazione dei tratti ASD.
+                </p>
+            </div>
+        </div>
+        
+        <!-- Q-Chat-10 -->
+        <div class="card mb-4">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">Il Questionario Q-Chat-10</h5>
+            </div>
+            <div class="card-body">
+                <p>
+                    Il Q-Chat-10 è uno strumento di screening validato che valuta 10 
+                    comportamenti chiave nei bambini:
+                </p>
+                <ol>
+                    <li>Risposta al nome</li>
+                    <li>Contatto visivo</li>
+                    <li>Indicare per richiedere</li>
+                    <li>Indicare per condividere interesse</li>
+                    <li>Gioco di finzione</li>
+                    <li>Seguire lo sguardo</li>
+                    <li>Comportamento consolatorio</li>
+                    <li>Prime parole</li>
+                    <li>Gesti semplici</li>
+                    <li>Fissare il vuoto</li>
+                </ol>
+                <p class="mt-3">
+                    <strong>Scoring:</strong> Un punteggio superiore a 3 indica la presenza 
+                    di potenziali tratti ASD e suggerisce la necessità di una valutazione 
+                    professionale approfondita.
+                </p>
+            </div>
+        </div>
+        
+        <!-- Disclaimer -->
+        <div class="alert alert-danger" role="alert">
+            <h5 class="alert-heading">
+                <i class="fas fa-exclamation-triangle"></i> Disclaimer Importante
+            </h5>
+            <p>
+                Questo strumento è progettato esclusivamente come supporto per lo screening 
+                preliminare e NON sostituisce una diagnosi clinica professionale.
+            </p>
+            <ul class="mb-0">
+                <li>I risultati devono essere interpretati da professionisti qualificati</li>
+                <li>Un risultato positivo indica solo la necessità di ulteriori valutazioni</li>
+                <li>La diagnosi definitiva richiede una valutazione clinica completa</li>
+                <li>Consultare sempre uno specialista per decisioni mediche</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

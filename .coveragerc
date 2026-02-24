@@ -1,0 +1,73 @@
+# Configurazione coverage per il progetto Autismo
+
+[run]
+# Fonte dei dati
+source = backend, app.py
+
+# File da includere
+include = 
+    backend/*
+    app.py
+
+# File da escludere
+omit = 
+    */tests/*
+    */test_*
+    */__pycache__/*
+    */migrations/*
+    */venv/*
+    */env/*
+    setup.py
+    */frontend/*
+    */static/*
+    */templates/*
+
+# Branch coverage
+branch = True
+
+# File di dati
+data_file = .coverage
+
+[report]
+# Mostra le linee mancanti
+show_missing = True
+
+# Escludere linee specifiche
+exclude_lines =
+    # Standard pragma
+    pragma: no cover
+    
+    # Non testare debug-only code
+    def __repr__
+    if self\.debug
+    
+    # Non testare codice mai eseguito
+    if 0:
+    if __name__ == .__main__.:
+    
+    # Escludere abstract methods
+    raise AssertionError
+    raise NotImplementedError
+    
+    # Escludere pass statements
+    pass
+    
+    # Escludere ellipsis
+    \.\.\.
+
+# Precisione decimali
+precision = 2
+
+# Ordina per nome file
+sort = Name
+
+[html]
+# Directory per report HTML
+directory = htmlcov
+
+# Titolo del report
+title = Autismo Screening Tool - Coverage Report
+
+[xml]
+# File XML output
+output = coverage.xml
